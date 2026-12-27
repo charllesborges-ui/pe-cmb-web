@@ -1,0 +1,502 @@
+{
+ "versao": 1,
+ "origem": "Teoria_Logaritmica_PE_CMB.pdf (N-LOG-T 01 a 15)",
+ "formato": "Trechos entre $...$ são TeX (compatível com KaTeX/flutter_math_fork); fora dos $ é texto comum. {,} = vírgula decimal.",
+ "mantra_rodape": "Mantra: logaritmo é expoente. Qual expoente leva a base ao resultado?",
+ "cores": {
+  "fundo": "#001B3C",
+  "painel": "#0B2547",
+  "dourado": "#F2D272",
+  "creme": "#F6E9D4",
+  "cartao": "#E9DCC5",
+  "etiqueta": "#5A3D25",
+  "formula": "#1E2F3E",
+  "porque": "#6C4A2C",
+  "exemplo": "#1E4D6B",
+  "escala_A_vermelho": "#ED3237",
+  "escala_B_azul": "#3E4095",
+  "LogA_verde": "#48887B"
+ },
+ "familias": [
+  {
+   "familia": "Definição",
+   "icone": "Book",
+   "telas": [
+    {
+     "tipo": "mantra",
+     "titulo": "O mantra dos logaritmos",
+     "destaque": "Logaritmo é expoente.",
+     "texto": "Calcular o logaritmo de um número em uma base é descobrir qual expoente eleva a base e dá como resultado esse número, o logaritmando.",
+     "animacao": "pergunta \"b elevado a quanto dá r?\" testando expoentes 1,2,3... até acertar; depois escreve log_b r = x. Exemplos: (2,8),(3,81),(10,1000),(5,25),(2,32). Cores: base #F0575B, expoente #F2D272, resultado #7CC4B2."
+    },
+    {
+     "tipo": "cartoes",
+     "titulo": "O logaritmo é um expoente",
+     "cartoes": [
+      {
+       "id": "defbig",
+       "rotulo": "Definição",
+       "formula": "$\\log_a b = x\\quad\\Leftrightarrow\\quad a^x = b$",
+       "linha2": "a: base da potência;  x: logaritmo = expoente;  b: logaritmando = resultado"
+      },
+      {
+       "id": "d1",
+       "rotulo": "Inteiro",
+       "formula": "$\\log_2 8 = 3$",
+       "linha2": "porque  $2^3 = 8$"
+      },
+      {
+       "id": "d2",
+       "rotulo": "Base 10",
+       "formula": "$\\log_{10} 1000 = 3$",
+       "linha2": "porque  $10^3 = 1000$"
+      },
+      {
+       "id": "d3",
+       "rotulo": "Negativo",
+       "formula": "$\\log_3 \\frac{1}{9} = -2$",
+       "linha2": "porque  $3^{-2} = \\frac{1}{9}$"
+      },
+      {
+       "id": "d4",
+       "rotulo": "Fracionário",
+       "formula": "$\\log_5 \\sqrt{5} = \\frac{1}{2}$",
+       "linha2": "porque  $5^{1/2} = \\sqrt{5}$"
+      }
+     ]
+    },
+    {
+     "tipo": "cartoes",
+     "titulo": "Três condições, uma razão",
+     "subtitulo": "$\\log_a b$ existe em $\\mathbb{R}$   $\\Leftrightarrow$   $b > 0$,   $a > 0$   e   $a \\neq 1$",
+     "cartoes": [
+      {
+       "id": "e1",
+       "rotulo": "Argumento positivo",
+       "formula": "$b > 0$",
+       "linha2": "porque  $a^x > 0$  para todo $x$ real",
+       "linha3": "ex.:  $\\log_2(-8)$ e $\\log_2 0$ não existem"
+      },
+      {
+       "id": "e2",
+       "rotulo": "Base positiva",
+       "formula": "$a > 0$",
+       "linha2": "porque  $(-2)^{1/2} = \\sqrt{-2} \\notin \\mathbb{R}$",
+       "linha3": "ex.:  $\\log_{-2} 4$ não se define"
+      },
+      {
+       "id": "e3",
+       "rotulo": "Base diferente de 1",
+       "formula": "$a \\neq 1$",
+       "linha2": "porque  $1^x = 1$  para todo $x$ real",
+       "linha3": "ex.:  $\\log_1 5$ sem solução; $\\log_1 1$ indeterminado"
+      },
+      {
+       "id": "e4",
+       "rotulo": "Aplicação",
+       "formula": "$\\log_{x-1}(5-x)$",
+       "linha2": "exige  $5-x>0,\\ \\ x-1>0,\\ \\ x-1\\neq 1$",
+       "linha3": "logo  $1 < x < 5$  e  $x \\neq 2$"
+      }
+     ]
+    },
+    {
+     "tipo": "eixo",
+     "titulo": "Onde a e b podem estar",
+     "especificacao": "Dois eixos reais (-2 a 5). b: hachura dourada em ]0,+inf[, bolinha aberta em 0. a: hachura vermelha (#ED3237) em ]0,1[ e azul (#6E7DE6) em ]1,+inf[, bolinhas abertas em 0 e 1 (raio grande, contorno #F0575B, pulsam quando o ponto para nelas). Hachura revelada da esquerda para a direita; depois dois pontos de teste, um em cada eixo, movem-se juntos parando em -1, 0, 0.5, 1, 2.5, 4.6 com leitura: valor permitido = ponto verde #2E8B57 e frase verde; proibido = vermelho. Frases: \"b = 0 -> bolinha aberta: log2 0 não existe\", \"a = 1 -> bolinha aberta: base 1 excluída\", \"a = 0,5 -> 0 < a < 1: base válida\" etc."
+    }
+   ]
+  },
+  {
+   "familia": "Consequências",
+   "icone": "Lightning",
+   "telas": [
+    {
+     "tipo": "cartoes",
+     "titulo": "Seis consequências imediatas",
+     "cartoes": [
+      {
+       "id": "c1",
+       "rotulo": "Unidade",
+       "formula": "$\\log_a 1 = 0$",
+       "linha2": "porque  $a^0 = 1$",
+       "linha3": "ex.:  $\\log_7 1 = 0$"
+      },
+      {
+       "id": "c2",
+       "rotulo": "Base",
+       "formula": "$\\log_a a = 1$",
+       "linha2": "porque  $a^1 = a$",
+       "linha3": "ex.:  $\\log_9 9 = 1$"
+      },
+      {
+       "id": "c3",
+       "rotulo": "Potência da base",
+       "formula": "$\\log_a a^n = n$",
+       "linha2": "porque  $n$ é o próprio expoente",
+       "linha3": "ex.:  $\\log_3 81 = \\log_3 3^4 = 4$"
+      },
+      {
+       "id": "c4",
+       "rotulo": "Identidade",
+       "formula": "$a^{\\log_a b} = b$",
+       "linha2": "porque  $\\log_a b$ é o expoente que gera $b$",
+       "linha3": "ex.:  $5^{\\log_5 7} = 7$"
+      },
+      {
+       "id": "c5",
+       "rotulo": "Igualdade",
+       "formula": "$\\log_a b = \\log_a c\\ \\Leftrightarrow\\ b = c$",
+       "linha2": "porque  $x \\mapsto a^x$ é injetora",
+       "linha3": "ex.:  $\\log_2 x = \\log_2 5\\ \\Rightarrow\\ x = 5$"
+      },
+      {
+       "id": "c6",
+       "rotulo": "Sinal",
+       "formula": "$a>1:\\ \\ \\log_a b > 0\\ \\Leftrightarrow\\ b > 1$",
+       "linha2": "porque  $a^x > 1\\ \\Leftrightarrow\\ x > 0$",
+       "linha3": "ex.:  $\\log_2 \\frac{1}{2} = -1 < 0$"
+      }
+     ],
+     "rodape": "Condições: a > 0, a ≠ 1, b > 0, c > 0, n real."
+    }
+   ]
+  },
+  {
+   "familia": "Propriedades",
+   "icone": "Tool",
+   "telas": [
+    {
+     "tipo": "cartoes",
+     "titulo": "Seis propriedades, um princípio",
+     "subtitulo": "Se $x = a^p$ e $y = a^q$,  então $\\log_a x = p$ e $\\log_a y = q$",
+     "cartoes": [
+      {
+       "id": "o1",
+       "rotulo": "Produto",
+       "formula": "$\\log_a(xy) = \\log_a x + \\log_a y$",
+       "linha2": "porque  $a^p \\cdot a^q = a^{p+q}$",
+       "linha3": "ex.:  $\\log_3(9 \\cdot 27) = 2 + 3 = 5$"
+      },
+      {
+       "id": "o2",
+       "rotulo": "Quociente",
+       "formula": "$\\log_a\\left(\\frac{x}{y}\\right) = \\log_a x - \\log_a y$",
+       "linha2": "porque  $\\frac{a^p}{a^q} = a^{p-q}$",
+       "linha3": "ex.:  $\\log_2\\left(\\frac{32}{4}\\right) = 5 - 2 = 3$"
+      },
+      {
+       "id": "o3",
+       "rotulo": "Potência",
+       "formula": "$\\log_a(x^k) = k \\cdot \\log_a x$",
+       "linha2": "porque  $(a^p)^k = a^{kp}$",
+       "linha3": "ex.:  $\\log_5(25^3) = 3 \\cdot 2 = 6$"
+      },
+      {
+       "id": "o4",
+       "rotulo": "Raiz",
+       "formula": "$\\log_a \\sqrt[n]{x} = \\frac{1}{n} \\cdot \\log_a x$",
+       "linha2": "porque  $\\sqrt[n]{a^p} = a^{p/n}$",
+       "linha3": "ex.:  $\\log_2 \\sqrt[3]{8} = \\frac{1}{3} \\cdot 3 = 1$"
+      },
+      {
+       "id": "o5",
+       "rotulo": "Cologaritmo",
+       "formula": "$\\mathrm{colog}_a\\, x = -\\log_a x$",
+       "linha2": "porque  $\\frac{1}{x} = x^{-1}$",
+       "linha3": "ex.:  $\\mathrm{colog}_2\\, 8 = -3$"
+      },
+      {
+       "id": "o6",
+       "rotulo": "Combinação",
+       "formula": "$\\log_a \\frac{x^m y^n}{z^r} = m\\log_a x + n\\log_a y - r\\log_a z$",
+       "linha2": "porque  combina 01, 02 e 03",
+       "linha3": "ex.:  $\\log_2 \\frac{8^2 \\cdot 4}{2} = 6 + 2 - 1 = 7$"
+      }
+     ],
+     "rodape": "Condições: a > 0, a ≠ 1, x > 0, y > 0, z > 0, n ≥ 2 inteiro, k, m, r reais."
+    },
+    {
+     "tipo": "cartoes",
+     "titulo": "O que as propriedades não dizem",
+     "cartoes": [
+      {
+       "id": "r1",
+       "rotulo": "Soma",
+       "formula": "$\\log_a(x+y) \\neq \\log_a x + \\log_a y$",
+       "linha2": "contraexemplo:  $\\log_2(4+4) = 3$,  mas  $\\log_2 4 + \\log_2 4 = 4$",
+       "linha3": "correto:  $\\log_a x + \\log_a y = \\log_a(xy)$"
+      },
+      {
+       "id": "r2",
+       "rotulo": "Potência do log",
+       "formula": "$(\\log_a x)^n \\neq n \\cdot \\log_a x$",
+       "linha2": "contraexemplo:  $(\\log_2 8)^2 = 9$,  mas  $2 \\cdot \\log_2 8 = 6$",
+       "linha3": "correto:  $\\log_a(x^n) = n \\cdot \\log_a x$"
+      },
+      {
+       "id": "r3",
+       "rotulo": "Razão de logs",
+       "formula": "$\\frac{\\log_a x}{\\log_a y} \\neq \\log_a \\frac{x}{y}$",
+       "linha2": "contraexemplo:  $\\frac{\\log_2 8}{\\log_2 2} = 3$,  mas  $\\log_2 4 = 2$",
+       "linha3": "correto:  $\\frac{\\log_a x}{\\log_a y} = \\log_y x$"
+      },
+      {
+       "id": "r4",
+       "rotulo": "Expoente par",
+       "formula": "$\\log_a x^2 = 2\\log_a x$  só para $x > 0$",
+       "linha2": "contraexemplo:  $x=-4$:  $\\log_2 16 = 4$,  $\\log_2(-4)$ não existe",
+       "linha3": "correto:  $\\log_a x^2 = 2\\log_a |x|$,  $x \\neq 0$"
+      }
+     ],
+     "nota": "linha2 = contraexemplo (marrom), linha3 = forma correta (azul)."
+    }
+   ]
+  },
+  {
+   "familia": "Mudança de base",
+   "icone": "Link",
+   "telas": [
+    {
+     "tipo": "cartoes",
+     "titulo": "Qualquer base conduz às outras",
+     "cartoes": [
+      {
+       "id": "m0",
+       "rotulo": "Fórmula geral",
+       "formula": "$\\log_a b = \\dfrac{\\log_c b}{\\log_c a}$",
+       "linha2": "porque  se $\\log_a b = x$, então $a^x = b$;  aplicando $\\log_c$ aos dois membros,  $x \\cdot \\log_c a = \\log_c b$"
+      },
+      {
+       "id": "m1",
+       "rotulo": "Inverso",
+       "formula": "$\\log_a b \\cdot \\log_b a = 1$",
+       "linha2": "porque  $\\log_b a = \\frac{1}{\\log_a b}$",
+       "linha3": "ex.:  $\\log_2 8 \\cdot \\log_8 2 = 3 \\cdot \\frac{1}{3} = 1$"
+      },
+      {
+       "id": "m2",
+       "rotulo": "Base potência",
+       "formula": "$\\log_{a^k} b = \\frac{1}{k}\\cdot\\log_a b$",
+       "linha2": "porque  $\\log_c a^k = k \\cdot \\log_c a$",
+       "linha3": "ex.:  $\\log_4 8 = \\frac{1}{2} \\cdot \\log_2 8 = \\frac{3}{2}$"
+      },
+      {
+       "id": "m3",
+       "rotulo": "Cadeia",
+       "formula": "$\\log_a b \\cdot \\log_b c = \\log_a c$",
+       "linha2": "porque  $\\frac{\\log b}{\\log a} \\cdot \\frac{\\log c}{\\log b} = \\frac{\\log c}{\\log a}$",
+       "linha3": "ex.:  $\\log_2 3 \\cdot \\log_3 16 = \\log_2 16 = 4$"
+      },
+      {
+       "id": "m4",
+       "rotulo": "Calculadora",
+       "formula": "$\\log_a b = \\frac{\\log b}{\\log a}$",
+       "linha2": "porque  a calculadora opera em base 10",
+       "linha3": "ex.:  $\\log_2 5 = \\frac{\\log 5}{\\log 2} \\approx 2{,}3219$"
+      }
+     ],
+     "rodape": "Condições: a, b, c > 0; a ≠ 1 e c ≠ 1; b ≠ 1 sempre que b for base; k ≠ 0."
+    },
+    {
+     "tipo": "cartoes",
+     "titulo": "Duas bases privilegiadas",
+     "cartoes": [
+      {
+       "id": "s1",
+       "rotulo": "Decimal",
+       "formula": "$\\log x = \\log_{10} x$",
+       "linha2": "porque  o sistema de numeração é decimal",
+       "linha3": "ex.:  $\\log 1000 = 3,\\ \\ \\log 0{,}01 = -2$"
+      },
+      {
+       "id": "s2",
+       "rotulo": "Natural",
+       "formula": "$\\ln x = \\log_e x$",
+       "linha2": "com  $e \\approx 2{,}71828$",
+       "linha3": "ex.:  $\\ln e^2 = 2,\\ \\ \\ln 1 = 0$"
+      },
+      {
+       "id": "s3",
+       "rotulo": "Algarismos",
+       "formula": "$\\lfloor \\log N \\rfloor + 1$  algarismos",
+       "linha2": "porque  $10^k \\leq N < 10^{k+1}$",
+       "linha3": "ex.:  $2^{100}$:  $\\lfloor 100 \\cdot \\log 2 \\rfloor + 1 = 31$"
+      },
+      {
+       "id": "s4",
+       "rotulo": "Conversão",
+       "formula": "$\\ln x = \\frac{\\log x}{\\log e} \\approx 2{,}3026 \\cdot \\log x$",
+       "linha2": "porque  $\\frac{1}{\\log e} = \\ln 10$",
+       "linha3": "ex.:  $\\ln 100 \\approx 2{,}3026 \\cdot 2 = 4{,}6052$"
+      }
+     ],
+     "rodape": "Na calculadora, a tecla log opera na base 10 e a tecla ln opera na base e."
+    }
+   ]
+  },
+  {
+   "familia": "Equação",
+   "icone": "Key",
+   "telas": [
+    {
+     "tipo": "cartoes",
+     "titulo": "Equações exponenciais e logarítmicas",
+     "subtitulo": "Toda solução encontrada passa pela verificação das condições de existência.",
+     "cartoes": [
+      {
+       "id": "q1",
+       "rotulo": "Exponencial",
+       "formula": "$a^x = b\\ \\Rightarrow\\ x = \\log_a b$",
+       "linha2": "porque  $\\log_a(a^x) = \\log_a b$",
+       "linha3": "ex.:  $2^x = 5\\ \\Rightarrow\\ x = \\log_2 5 \\approx 2{,}32$"
+      },
+      {
+       "id": "q2",
+       "rotulo": "Mesma base",
+       "formula": "$\\log_a f(x) = \\log_a g(x)\\ \\Leftrightarrow\\ f(x) = g(x) > 0$",
+       "linha2": "porque  injetividade e condição de existência",
+       "linha3": "ex.:  $\\log_3(2x-1) = \\log_3 5\\ \\Rightarrow\\ x = 3$"
+      },
+      {
+       "id": "eq3",
+       "rotulo": "Com propriedades",
+       "formula": "$\\log_2 x + \\log_2(x-2) = 3$",
+       "linha2": "porque  $\\log_2[x(x-2)] = 3\\ \\Rightarrow\\ x^2 - 2x - 8 = 0$",
+       "linha3": "ex.:  $x = 4$ é válida;  $x = -2$ é descartada pela condição de existência"
+      },
+      {
+       "id": "eq4",
+       "rotulo": "Incógnita auxiliar",
+       "formula": "$(\\log_3 x)^2 - 3\\log_3 x + 2 = 0$",
+       "linha2": "porque  com $y = \\log_3 x$:   $y^2 - 3y + 2 = 0$",
+       "linha3": "ex.:  $y = 1$ ou $y = 2\\ \\Rightarrow\\ x = 3$ ou $x = 9$"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "familia": "Inequação",
+   "icone": "Activity",
+   "telas": [
+    {
+     "tipo": "cartoes",
+     "titulo": "Inequações logarítmicas",
+     "subtitulo": "A base decide o sentido da desigualdade; o logaritmando decide o domínio.",
+     "cartoes": [
+      {
+       "id": "q3",
+       "rotulo": "Base maior que 1",
+       "formula": "$a>1:\\ \\ \\log_a x > \\log_a y\\ \\Leftrightarrow\\ x > y > 0$",
+       "linha2": "porque  a função é crescente: sentido mantido",
+       "linha3": "ex.:  $\\log_2 x > 3\\ \\Rightarrow\\ x > 8$"
+      },
+      {
+       "id": "q4",
+       "rotulo": "Base entre 0 e 1",
+       "formula": "$0<a<1:\\ \\ \\log_a x > \\log_a y\\ \\Leftrightarrow\\ 0 < x < y$",
+       "linha2": "porque  a função é decrescente: sentido invertido",
+       "linha3": "ex.:  $\\log_{1/2} x > \\log_{1/2} 3\\ \\Rightarrow\\ 0 < x < 3$"
+      },
+      {
+       "id": "in3",
+       "rotulo": "Com domínio",
+       "formula": "$\\log_2(x-1) < 3$",
+       "linha2": "porque  $0 < x - 1 < 2^3$",
+       "linha3": "ex.:  $S = \\;]1,\\,9[$"
+      },
+      {
+       "id": "in4",
+       "rotulo": "Base fracionária",
+       "formula": "$\\log_{1/3}(2x-1) \\geq -1$",
+       "linha2": "porque  $0 < 2x - 1 \\leq \\left(\\frac{1}{3}\\right)^{-1} = 3$",
+       "linha3": "ex.:  $S = \\;]\\frac{1}{2},\\,2]$"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "familia": "Função",
+   "icone": "Chart",
+   "telas": [
+    {
+     "tipo": "cartoes_grafico",
+     "titulo": "A inversa da exponencial",
+     "cartoes": [
+      {
+       "id": "f1",
+       "rotulo": "Domínio e imagem",
+       "formula": "$D = \\,]0,\\,+\\infty[\\,,\\quad \\mathrm{Im} = \\mathbb{R}$",
+       "linha2": "porque  $a^x > 0$ e assume todo valor positivo",
+       "linha3": "zero:  $\\log_a 1 = 0$,  ponto $(1,\\,0)$"
+      },
+      {
+       "id": "f2",
+       "rotulo": "Monotonia",
+       "formula": "$a > 1$: crescente;   $0 < a < 1$: decrescente",
+       "linha2": "porque  herda a monotonia de $a^x$",
+       "linha3": "ex.:  $\\log_2 8 > \\log_2 4$   e   $\\log_{1/2} 8 < \\log_{1/2} 4$"
+      },
+      {
+       "id": "f3",
+       "rotulo": "Inversa",
+       "formula": "$\\log_a(a^x) = x\\qquad a^{\\log_a x} = x$",
+       "linha2": "gráficos simétricos em relação a $y = x$",
+       "linha3": "assíntota vertical:  $x = 0$"
+      }
+     ],
+     "grafico": "CustomPainter: y=log2 x (dourado #F2D272, espesso), y=log_{1/2} x (#F0575B, espesso), y=2^x (dourado tracejado, translúcido), y=x (pontilhado #8FA3B8); eixos creme; ponto (1,0); janela x de -3 a 6,5, y de -3,5 a 6,5; rótulos de cada curva."
+    }
+   ]
+  },
+  {
+   "familia": "Síntese",
+   "icone": "Star",
+   "telas": [
+    {
+     "tipo": "pares",
+     "titulo": "Cada propriedade é uma lei dos expoentes",
+     "pares": [
+      {
+       "tema": "Unidade e base",
+       "lei": "$a^0 = 1,\\ \\ a^1 = a$",
+       "propriedade": "$\\log_a 1 = 0,\\ \\ \\log_a a = 1$"
+      },
+      {
+       "tema": "Produto",
+       "lei": "$a^p \\cdot a^q = a^{p+q}$",
+       "propriedade": "$\\log_a(xy) = \\log_a x + \\log_a y$"
+      },
+      {
+       "tema": "Quociente",
+       "lei": "$a^p / a^q = a^{p-q}$",
+       "propriedade": "$\\log_a(x/y) = \\log_a x - \\log_a y$"
+      },
+      {
+       "tema": "Potência",
+       "lei": "$(a^p)^k = a^{kp}$",
+       "propriedade": "$\\log_a x^k = k \\cdot \\log_a x$"
+      },
+      {
+       "tema": "Equações",
+       "lei": "$a^x = a^y\\ \\Leftrightarrow\\ x = y$",
+       "propriedade": "$\\log_a x = \\log_a y\\ \\Leftrightarrow\\ x = y$"
+      },
+      {
+       "tema": "Inequações",
+       "lei": "$a^x$ monótona",
+       "propriedade": "$a>1$ mantém o sentido;  $0<a<1$ inverte"
+      },
+      {
+       "tema": "Mudança de base",
+       "lei": "$b = c^{\\log_c b}$",
+       "propriedade": "$\\log_a b = \\log_c b \\,/\\, \\log_c a$"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

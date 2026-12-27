@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="referrer" content="no-referrer">
+  <title>Da Multiplicação à Inteligência Artificial</title>
+  <style>
+    html, body { margin: 0; height: 100%; background: #000; }
+    body { display: flex; align-items: center; justify-content: center; }
+    video { width: 100%; height: 100%; object-fit: contain; background: #000; }
+    p { color: #fff; font: 18px system-ui, sans-serif; text-align: center; padding: 24px; }
+  </style>
+</head>
+<body>
+  <!-- Filme da oficina SEMLIC 2026, versão compacta 1080p (mesma origem do app do filme). -->
+  <video id="filme" src="filme.mp4" controls playsinline preload="metadata"
+         controlslist="nodownload" disablepictureinpicture></video>
+  <p id="erro" hidden>Não foi possível carregar o filme. Verifique a conexão e tente de novo.</p>
+  <script>
+    var filme = document.getElementById('filme');
+    filme.addEventListener('error', function () {
+      filme.hidden = true;
+      document.getElementById('erro').hidden = false;
+    });
+    filme.addEventListener('contextmenu', function (e) { e.preventDefault(); });
+  </script>
+</body>
+</html>
