@@ -92216,7 +92216,7 @@ alw(a){var s=A.fj(new A.aos(),null,t.z)
 A.dk(a).eE(s)},
 a7I(a){var s=A.fj(new A.aor(),null,t.z)
 A.dk(a).eE(s)},
-K(a){var s,r,q,p,o,n,m,l=null,k=A.d(["Anima\xe7\xe3o","Prostaferese","...","Voltar"],t.s),j=t.w,i=A.bw(a,l,j).w
+K(a){var s,r,q,p,o,n,m,l=null,k=A.d(["Anima\xe7\xe3o","Prostaf\xe9rese","...","Voltar"],t.s),j=t.w,i=A.bw(a,l,j).w
 for(s=0,r=0;r<4;++r){q=k[r]
 p=new A.h5(new A.d_(q,l,l,B.aa,l,l,l,l,l,l,B.fJ),B.S,B.K,new A.dY(1),l,l,1,l,B.O,l)
 p.eA()
@@ -92245,7 +92245,7 @@ $0(){var s,r,q=this,p=q.b[q.c]
 if(p==="Voltar")A.dk(q.d).d9()
 else if(p==="Anima\xe7\xe3o")q.a.a7I(q.d)
 else{s=q.d
-if(p==="Prostaferese"){r=A.fj(new A.aot(),null,t.z)
+if(p==="Prostaf\xe9rese"){r=A.fj(new A.aot(),null,t.z)
 A.dk(s).eE(r)}else q.a.alw(s)}},
 $S:0}
 A.aot.prototype={
@@ -92749,7 +92749,7 @@ $S:0}
 A.xz.prototype={
 a7J(a){var s=A.fj(new A.aoC(),null,t.z)
 A.dk(a).eE(s)},
-K(a){var s,r,q,p,o,n,m,l="MULTIPLICACAO_TRIANGULOS",k="DIVISAO_TRIANGULOS",j=null,i=A.d(["Teoria Logaritmica",l,k,"Aplica\xe7\xf5es","Voltar"],t.s),h=t.w,g=A.bw(a,j,h).w
+K(a){var s,r,q,p,o,n,m,l="MULTIPLICACAO_TRIANGULOS",k="DIVISAO_TRIANGULOS",j=null,i=A.d(["Teoria Logar\xedtmica",l,k,"Aplica\xe7\xf5es","Voltar"],t.s),h=t.w,g=A.bw(a,j,h).w
 h=A.bw(a,j,h).w
 for(s=0,r=0;r<5;++r){q=i[r]
 if(q!==l&&q!==k){p=new A.h5(new A.d_(q,j,j,B.aa,j,j,j,j,j,j,B.fJ),B.S,B.K,new A.dY(1),j,j,1,j,B.O,j)
@@ -92806,7 +92806,7 @@ $S:62}
 A.aoN.prototype={
 $0(){var s,r,q=this,p=q.b[q.c]
 if(p==="Voltar")A.dk(q.d).d9()
-else if(p==="Teoria Logaritmica"){s=A.fj(new A.aoD(),null,t.z)
+else if(p==="Teoria Logar\xedtmica"){s=A.fj(new A.aoD(),null,t.z)
 A.dk(q.d).eE(s)}else{s=q.d
 if(p==="Aplica\xe7\xf5es"){r=A.fj(new A.aoE(),null,t.z)
 A.dk(s).eE(r)}else q.a.a7J(s)}},
@@ -92895,7 +92895,7 @@ for(q=0;q<i;++q){p=s+q
 if(q>0)r.push(B.aHk)
 r.push(new A.vI(1,B.lg,p<4?h.$1(p):B.aP,o))}f.push(new A.Pq(A.bW(r,B.bu,B.q,B.D,0,o),o))
 s+=i
-if(s<4)f.push(B.hH)}g=A.d([A.aQ("F\xf3rmulas da Prostaferese",o,o,o,o,o,A.aK(o,o,B.l,o,o,o,o,o,o,o,o,l,o,o,B.A,o,o,!0,o,o,o,o,o,o,o,o),B.W,o),B.aHo],g)
+if(s<4)f.push(B.hH)}g=A.d([A.aQ("F\xf3rmulas da Prostaf\xe9rese",o,o,o,o,o,A.aK(o,o,B.l,o,o,o,o,o,o,o,o,l,o,o,B.A,o,o,!0,o,o,o,o,o,o,o,o),B.W,o),B.aHo],g)
 B.b.C(g,f)
 return A.dT(new A.hJ(B.a0Q,A.Ff(A.bX(g,B.t,B.q,B.a4),o,new A.ax(m,32,m,32),o,B.ap),o),o,o)},
 $S:582}
@@ -108308,7 +108308,7 @@ B.aMN=new A.z(!0,null,null,null,null,null,32,null,null,null,null,null,null,null,
 B.aQz=new A.dm("\ud83c\udf93",null,B.aMN,null,null,null,null,null,null,null,null)
 B.Zt=new A.dm("Pr\xf3ximo",null,B.rP,null,null,null,null,null,null,null,null)
 B.mS=new A.dm("Entendi!",null,B.rP,null,null,null,null,null,null,null,null)
-B.aQA=new A.dm("Prostaferese",null,null,null,null,null,null,null,null,null,null)
+B.aQA=new A.dm("Prostaf\xe9rese",null,null,null,null,null,null,null,null,null,null)
 B.aQB=new A.dm("A RESPOSTA \xc9 O LOGARITMO",null,B.Zr,null,null,null,null,null,null,null,null)
 B.aQC=new A.dm("Pr\xf3ximo",null,null,null,null,null,null,null,null,null,null)
 B.aQE=new A.dm("2",null,B.rQ,null,B.W,null,null,null,null,null,null)
