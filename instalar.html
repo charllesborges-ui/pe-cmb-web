@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#363563">
+  <meta name="description" content="Instale o PE CMB, simulador de logaritmos e régua de cálculo, no celular.">
+  <title>Instalar o PE CMB</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" type="image/png" href="favicon.png">
+  <link rel="apple-touch-icon" href="icons/Icon-192.png">
+  <meta name="apple-mobile-web-app-title" content="PE_CMB">
+  <style>
+    * { box-sizing: border-box; }
+    html, body { margin: 0; background: #363563; color: #fff; }
+    body { min-height: 100vh; min-height: 100dvh; display: flex; justify-content: center; font: 18px/1.45 Arial, Helvetica, sans-serif; }
+    main { width: 100%; max-width: 440px; padding: 40px 24px; display: flex; flex-direction: column; justify-content: center; }
+    h1 { margin: 0; text-align: center; font-size: 84px; line-height: 1; }
+    .sub { margin: 0 0 4px; text-align: center; font-size: 24px; font-weight: 700; }
+    .tema { margin: 12px 0 36px; text-align: center; }
+    [hidden] { display: none !important; }
+    .botao { display: block; width: 100%; padding: 18px 16px; border: 0; border-radius: 12px; background: #fff; color: #363563; font: 700 21px Arial, Helvetica, sans-serif; text-align: center; text-decoration: none; cursor: pointer; }
+    .botao:disabled { background: #c9c9da; }
+    .botao:focus-visible, a:focus-visible { outline: 3px solid #f2d272; outline-offset: 3px; }
+    #aviso { min-height: 1.45em; margin: 16px 0 0; text-align: center; }
+    section { margin-top: 20px; padding-top: 20px; border-top: 2px solid #fefefe; }
+    h2 { margin: 0 0 10px; font-size: 19px; }
+    ol { margin: 0; padding-left: 26px; } li { margin: 8px 0; }
+    .abrir { margin: 28px 0 0; text-align: center; } .abrir a { color: #fff; }
+  </style>
+</head>
+<body>
+<main>
+  <p class="sub">Produto Educacional</p>
+  <h1>CMB</h1>
+  <p class="tema">Logaritmos e Régua de Cálculo</p>
+
+  <button id="instalar" class="botao" type="button">Instalar no celular</button>
+  <a id="chrome" class="botao" hidden>Abrir no Chrome para instalar</a>
+  <p id="aviso" role="status" aria-live="polite"></p>
+
+  <section id="android" hidden>
+    <h2>Pelo menu do Chrome</h2>
+    <ol>
+      <li>Toque nos três pontos, no alto da tela.</li>
+      <li>Toque em <b>Adicionar à tela inicial</b>.</li>
+      <li>Toque em <b>Instalar</b>.</li>
+    </ol>
+    <p>Já tem o PE CMB instalado? Desinstale o antigo e volte a esta página.</p>
+  </section>
+
+  <section id="iphone" hidden>
+    <h2>No iPhone ou iPad</h2>
+    <ol>
+      <li>Toque em <b>Compartilhar</b> (quadrado com seta para cima). Se não aparecer, toque antes nos três pontos.</li>
+      <li>Escolha <b>Adicionar à Tela de Início</b>.</li>
+      <li>Toque em <b>Adicionar</b>.</li>
+    </ol>
+  </section>
+
+  <p class="abrir"><a href="./">Usar sem instalar</a></p>
+</main>
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var botao = $('instalar'), aviso = $('aviso'), convite = null, pediu = false, relogio = null;
+  var ua = navigator.userAgent;
+  var ios = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+  var android = /Android/.test(ua);
+  // Navegadores do Android que não são o Chrome, inclusive os que abrem dentro de outros aplicativos.
+  var outro = android && (!/Chrome\//.test(ua) || /; wv\)|SamsungBrowser|EdgA|OPR\/|Firefox|Instagram|FBA[NV]/.test(ua));
+
+  function pronto() {
+    clearInterval(relogio); relogio = null;
+    botao.hidden = false; botao.disabled = false;
+    botao.textContent = pediu ? 'Instalar agora' : 'Instalar no celular';
+    aviso.textContent = pediu ? 'Tudo pronto. Toque para confirmar.' : '';
+  }
+
+  window.addEventListener('beforeinstallprompt', function (e) { e.preventDefault(); convite = e; pronto(); });
+  window.addEventListener('appinstalled', function () {
+    clearInterval(relogio); convite = null; botao.hidden = true; $('android').hidden = true;
+    aviso.textContent = 'PE CMB instalado. Abra pelo ícone na tela do celular.';
+  });
+
+  if (ios) { botao.hidden = true; $('iphone').hidden = false; }
+  if (outro) {
+    botao.hidden = true; $('chrome').hidden = false;
+    $('chrome').href = 'intent://' + location.host + location.pathname + '#Intent;scheme=https;package=com.android.chrome;end';
+  }
+
+  botao.addEventListener('click', function () {
+    if (convite) {
+      var c = convite; convite = null;
+      c.prompt();
+      c.userChoice.then(function (r) {
+        if (r.outcome === 'accepted') { botao.hidden = true; aviso.textContent = 'Instalando. O ícone aparece em instantes.'; }
+        else { aviso.textContent = 'Instalação cancelada. Para tentar de novo, use o menu do Chrome.'; $('android').hidden = false; }
+      });
+      return;
+    }
+    // O Chrome só libera o convite depois de um toque e cerca de 30 segundos na página.
+    pediu = true; botao.disabled = true; $('android').hidden = false;
+    var falta = 35;
+    (function passo() {
+      if (falta <= 0) {
+        clearInterval(relogio); botao.hidden = true;
+        aviso.textContent = 'O Chrome não liberou o botão. Instale pelo menu, abaixo.';
+        return;
+      }
+      botao.textContent = 'Preparando: ' + falta + ' s';
+      aviso.textContent = 'Aguarde nesta tela ou instale já pelo menu.';
+      falta--;
+      if (!relogio) relogio = setInterval(passo, 1000);
+    })();
+  });
+})();
+</script>
+</body>
+</html>
