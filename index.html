@@ -33,6 +33,31 @@
 
   <title>PE_CMB</title>
   <link rel="manifest" href="manifest.json">
+
+  <!-- Instalação no celular: usada pelo botão da tela de opções. -->
+  <script>
+    (function () {
+      var convite = null, instalado = false, ua = navigator.userAgent;
+      var celular = /Android|iPhone|iPad|iPod/.test(ua) ||
+          (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+      window.addEventListener('beforeinstallprompt', function (e) {
+        e.preventDefault();
+        convite = e;
+      });
+      window.addEventListener('appinstalled', function () { instalado = true; });
+      window.peCmbPodeInstalar = function () {
+        var comoApp = navigator.standalone === true ||
+            matchMedia('(display-mode: standalone)').matches;
+        return celular && !comoApp && !instalado;
+      };
+      window.peCmbInstalar = function () {
+        if (!convite) { location.href = 'instalar.html'; return; }
+        var c = convite;
+        convite = null;
+        c.prompt();
+      };
+    })();
+  </script>
 </head>
 <body>
   <!--
