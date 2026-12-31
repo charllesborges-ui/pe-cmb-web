@@ -6,7 +6,6 @@
     "background_color": "#363563",
     "theme_color": "#363563",
     "description": "Simulador de logaritmos e régua de cálculo. Produto Educacional CMB, PPGECM/IFG.",
-    "orientation": "portrait-primary",
     "prefer_related_applications": false,
     "icons": [
         {
